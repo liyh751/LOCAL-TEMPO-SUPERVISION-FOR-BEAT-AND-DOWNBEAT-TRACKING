@@ -1,6 +1,6 @@
 # Local-Tempo Supervision for Beat and Downbeat Tracking
 
-This repository accompanies our ICASSP 2027 submission. A frame-level local-tempo trajectory is derived from the beat annotations themselves and learned jointly with beat and downbeat by a linear head on the shared features of *Beat This!*; uncertainty weighting (UW) balances the three losses. The tempo head is used only in training: inference is the unchanged *Beat This!* peak picking, and no extra annotation is needed.
+This repository accompanies our ICASSP 2027 submission.
 
 Currently released:
 
