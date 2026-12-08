@@ -23,8 +23,6 @@ GTZAN (993 tracks) is never used for training or model selection. BD uses the th
 | BDT<sub>L</sub> | 89.6 ± 0.2 | 81.5 ± 0.5 | 91.0 ± 0.3 | 78.3 ± 0.6 | 66.7 ± 1.1 | 79.5 ± 0.8 |
 | BDT<sub>L+UW</sub> | 89.7 ± 0.1 | 81.6 ± 0.1 | 91.0 ± 0.2 | 78.6 ± 0.4 | 68.1 ± 0.5 | 81.4 ± 0.7 |
 
-*Seed 2 of BDT<sub>G+UW</sub> is currently selected among its first 148 of 150 epochs; its last two epochs are still training, and this row will be updated when they finish.*
-
 BD<sub>TF</sub>: *Beat This!* retrained on the tempo-filtered data, on which all other rows are trained. T: tempo head with an excerpt-level (G) or frame-level (L) target. UW: uncertainty weighting. BDT<sub>G+UW</sub> is the BDT<sub>G</sub> configuration with UW switched on and nothing else changed.
 
 **Seed-level comparisons.** Difference of the means (points). In parentheses: how many of the 3 × 3 seed pairs favour the first configuration. ✓ marks 9/9 (every seed of the first configuration above every seed of the second) and ✗ marks 0/9. For 9/9 or 0/9 the exact one-sided Mann–Whitney test gives p = 0.05, the smallest value attainable with three seeds. The p-values are not corrected for the number of comparisons.
