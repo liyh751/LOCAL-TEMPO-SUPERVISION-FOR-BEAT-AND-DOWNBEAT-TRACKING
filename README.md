@@ -7,8 +7,9 @@ This repository accompanies our ICASSP 2027 submission.
 1. [Results on GTZAN](#1-results-on-gtzan): every configuration, mean ± SD over three seeds, with the best values in bold and the significant gains marked.
 2. [Seed-level comparisons](#2-seed-level-comparisons): every pairwise comparison between configurations, with its seed-level test.
 3. [Gains by tempo variation within a track](#3-gains-by-tempo-variation-within-a-track): GTZAN split into steady tracks and tracks whose tempo varies.
-4. [Tracks outside 30–240 BPM](#4-tracks-outside-30240-bpm): the training tracks excluded by the tempo filter, and the GTZAN tracks outside the same range.
-5. [GTZAN annotation notes](#5-gtzan-annotation-notes): a duplicated recording and beats missing at the start or end, found by listening and confirmed in the data.
+4. [Eight-fold cross-validation (corrected Table 2)](#4-eight-fold-cross-validation-corrected-table-2): the corrected Table 2 of the paper, with fold-level tests on ASAP.
+5. [Tracks outside 30–240 BPM](#5-tracks-outside-30240-bpm): the training tracks excluded by the tempo filter, and the GTZAN tracks outside the same range.
+6. [GTZAN annotation notes](#6-gtzan-annotation-notes): a duplicated recording and beats missing at the start or end, found by listening and confirmed in the data.
 
 The training code and the tempo targets will be released with the final version of the paper.
 
@@ -109,9 +110,33 @@ The training code and the tempo targets will be released with the final version 
 - Steady tracks: downbeat AMLt rises with every seed pair.
 - Varying tracks: all six metrics rise; beat F1 rises with every seed pair.
 
-## 4. Tracks outside 30–240 BPM
+## 4. Eight-fold cross-validation (corrected Table 2)
 
-### 4.1 Training tracks excluded by the tempo filter
+The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an error in an earlier computation. The corrected table is below; the BD<sub>TF</sub> row is unchanged.
+
+- **Values:** averaged over all tracks of the 18-dataset pool (downbeats: the 16 datasets with downbeat annotations) and over its 473 ASAP performances (%). **Bold**: the better value of the two systems.
+
+| Data | System | Beat F1 | Beat CMLt | Beat AMLt | Downbeat F1 | Downbeat CMLt | Downbeat AMLt |
+|---|---|---|---|---|---|---|---|
+| Pool | BD<sub>TF</sub> | 89.36 | 79.80 | 87.47 | 86.23 | 74.27 | 81.14 |
+| Pool | BDT<sub>L+UW</sub> | **89.45** | **79.98** | **88.11** | **86.27** | **74.85** | **81.93** |
+| ASAP | BD<sub>TF</sub> | 75.84 | 50.94 | 59.85 | 61.42 | 25.07 | 46.14 |
+| ASAP | BDT<sub>L+UW</sub> | **77.26** | **54.02** | **63.15** | **61.65** | **25.19** | **46.21** |
+
+**ASAP, fold-level test.** Each of the eight folds gives one paired difference per metric. The test is the exact two-sided Wilcoxon signed-rank test over the eight folds; p = 0.008 is the smallest value it can reach with eight folds.
+
+| ASAP | Beat F1 | Beat CMLt | Beat AMLt | Downbeat F1 | Downbeat CMLt | Downbeat AMLt |
+|---|---|---|---|---|---|---|
+| BDT<sub>L+UW</sub> − BD<sub>TF</sub> | +1.42 | +3.08 | +3.30 | +0.23 | +0.13 | +0.07 |
+| Folds where BDT<sub>L+UW</sub> is higher | 8/8 | 8/8 | 8/8 | 5/8 | 3/8 | 5/8 |
+| p | 0.008 | 0.008 | 0.008 | 0.46 | 0.74 | 0.74 |
+
+- Beat tracking on ASAP improves in every fold for all three metrics.
+- The downbeat differences are not significant: both systems track ASAP downbeats at the same level.
+
+## 5. Tracks outside 30–240 BPM
+
+### 5.1 Training tracks excluded by the tempo filter
 
 **Rule**
 
@@ -151,7 +176,7 @@ The training code and the tempo targets will be released with the final version 
   - slow movements annotated at 14–24 BPM.
 - **By side:** 167 tracks fall only below 30 BPM, 96 only above 240 BPM, 34 on both sides.
 
-### 4.2 GTZAN tracks outside the same range
+### 5.2 GTZAN tracks outside the same range
 
 GTZAN is not filtered. The same rule finds 23 of the 993 tracks out of range; they are listed in [`gtzan/out_of_range_detail.tsv`](gtzan/out_of_range_detail.tsv), with the same columns. Tracks are named here as in GTZAN (`blues.00045`); the file uses the annotation file names (`gtzan_blues_00045`).
 
@@ -159,7 +184,7 @@ GTZAN is not filtered. The same rule finds 23 of the 993 tracks out of range; th
 - The fastest anchor is 393.9 BPM, in `jazz.00031` (23.91–24.36 s; shortest IBI 0.142 s at 24.05 s).
 - One track has anchors below 30 BPM: `classical.00080`, 20.3 BPM over 9.75–18.60 s (longest IBI 2.95 s).
 
-## 5. GTZAN annotation notes
+## 6. GTZAN annotation notes
 
 We listened to GTZAN tracks and list here only the problems that the data confirm as annotation errors.
 
