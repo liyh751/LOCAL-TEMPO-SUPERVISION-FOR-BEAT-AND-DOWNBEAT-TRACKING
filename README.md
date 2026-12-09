@@ -4,10 +4,10 @@ This repository accompanies our ICASSP 2027 submission.
 
 ## Contents
 
-1. [Results on GTZAN](#1-results-on-gtzan): every configuration, mean ± SD over three seeds, with the best values in bold and the significant gains marked.
+1. [Results on GTZAN](#1-results-on-gtzan): every configuration, mean ± SD over 3 seeds, with the best values in bold and the significant gains marked.
 2. [Seed-level comparisons](#2-seed-level-comparisons): every pairwise comparison between configurations, with its seed-level test.
 3. [Gains by tempo variation within a track](#3-gains-by-tempo-variation-within-a-track): GTZAN split into steady tracks and tracks whose tempo varies.
-4. [Eight-fold cross-validation (corrected Table 2)](#4-eight-fold-cross-validation-corrected-table-2): the corrected Table 2 of the paper, with fold-level tests on ASAP.
+4. [8-fold cross-validation (corrected Table 2)](#4-8-fold-cross-validation-corrected-table-2): the corrected Table 2 of the paper, with fold-level tests on ASAP.
 5. [Tracks outside 30–240 BPM](#5-tracks-outside-30240-bpm): the training tracks excluded by the tempo filter, and the GTZAN tracks outside the same range.
 6. [GTZAN annotation notes](#6-gtzan-annotation-notes): a duplicated recording and beats missing at the start or end, found by listening and confirmed in the data.
 
@@ -16,10 +16,10 @@ The training code and the tempo targets will be released with the final version 
 ## 1. Results on GTZAN
 
 - **Test data:** GTZAN, 993 tracks, never used for training or model selection.
-- **Models:** BD uses the three published *Beat This!* checkpoints. Every other row was trained by us with seeds 0, 1 and 2, and each seed's checkpoint is selected on the validation set.
+- **Models:** BD uses the 3 published *Beat This!* checkpoints. Every other row was trained by us with seeds 0, 1 and 2, and each seed's checkpoint is selected on the validation set.
 - **Inference and metrics:** the native *Beat This!* pipeline (1500-frame chunks, border 6, peak picking); `mir_eval` with the first 5 s trimmed and a ±70 ms window.
-- **Values:** mean ± sample SD over the three seeds (%). **Bold**: the best mean in each column.
-- **Significance:** each mark means every seed of the row scores above every seed of the comparison model, which gives p = 0.05 in the exact one-sided Mann–Whitney test over seeds (the smallest value attainable with three seeds).
+- **Values:** mean ± sample SD over the 3 seeds (%). **Bold**: the best mean in each column.
+- **Significance:** each mark means every seed of the row scores above every seed of the comparison model, which gives p = 0.05 in the exact one-sided Mann–Whitney test over seeds (the smallest value attainable with 3 seeds).
   - † against BD<sub>TF</sub>;
   - ‡ against the excerpt-level model with the same loss weighting (BDT<sub>L</sub> against BDT<sub>G</sub>; BDT<sub>L+UW</sub> against BDT<sub>G+UW</sub>).
 
@@ -41,7 +41,7 @@ The training code and the tempo targets will be released with the final version 
 ## 2. Seed-level comparisons
 
 - **Cell:** difference of the means (points), and in parentheses how many of the 3 × 3 seed pairs favour the first configuration.
-- **Marks:** ✓ = 9/9 (every seed of the first configuration above every seed of the second); ✗ = 0/9. Either gives p = 0.05 in the exact one-sided Mann–Whitney test, the smallest value attainable with three seeds.
+- **Marks:** ✓ = 9/9 (every seed of the first configuration above every seed of the second); ✗ = 0/9. Either gives p = 0.05 in the exact one-sided Mann–Whitney test, the smallest value attainable with 3 seeds.
 - The p-values are not corrected for the number of comparisons.
 
 ### 2.1 Against the baseline (each row trained on the same tempo-filtered data)
@@ -87,8 +87,8 @@ The training code and the tempo targets will be released with the final version 
 
 **How a track's tempo variation is measured**
 
-- Every four consecutive annotated beats give a tempo anchor, τ = 180 / (b<sub>i+3</sub> − b<sub>i</sub>) BPM.
-- A track's tempo variation is the spread of its anchors: the 90th percentile divided by the 10th percentile, minus one.
+- Every 4 consecutive annotated beats give a tempo anchor, τ = 180 / (b<sub>i+3</sub> − b<sub>i</sub>) BPM.
+- A track's tempo variation is the spread of its anchors: the 90th percentile divided by the 10th percentile, minus 1.
 
 **How the tracks are split**
 
@@ -108,9 +108,9 @@ The training code and the tempo targets will be released with the final version 
 | Varying | 333 | +1.21 (9/9) ✓ | +1.49 (8/9) | +1.01 (8/9) | +0.72 (8/9) | +0.84 (6/9) | +1.88 (8/9) |
 
 - Steady tracks: downbeat AMLt rises with every seed pair.
-- Varying tracks: all six metrics rise; beat F1 rises with every seed pair.
+- Varying tracks: all 6 metrics rise; beat F1 rises with every seed pair.
 
-## 4. Eight-fold cross-validation (corrected Table 2)
+## 4. 8-fold cross-validation (corrected Table 2)
 
 The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an error in an earlier computation. The corrected table is below; the BD<sub>TF</sub> row is unchanged.
 
@@ -123,7 +123,7 @@ The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an 
 | ASAP | BD<sub>TF</sub> | 75.84 | 50.94 | 59.85 | 61.42 | 25.07 | 46.14 |
 | ASAP | BDT<sub>L+UW</sub> | **77.26** | **54.02** | **63.15** | **61.65** | **25.19** | **46.21** |
 
-**ASAP, fold-level test.** Each of the eight folds gives one paired difference per metric. The test is the exact two-sided Wilcoxon signed-rank test over the eight folds; p = 0.008 is the smallest value it can reach with eight folds.
+**ASAP, fold-level test.** Each of the 8 folds gives one paired difference per metric. The test is the exact two-sided Wilcoxon signed-rank test over the 8 folds; p = 0.008 is the smallest value it can reach with 8 folds.
 
 | ASAP | Beat F1 | Beat CMLt | Beat AMLt | Downbeat F1 | Downbeat CMLt | Downbeat AMLt |
 |---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an 
 | Folds where BDT<sub>L+UW</sub> is higher | 8/8 | 8/8 | 8/8 | 5/8 | 3/8 | 5/8 |
 | p | 0.008 | 0.008 | 0.008 | 0.46 | 0.74 | 0.74 |
 
-- Beat tracking on ASAP improves in every fold for all three metrics.
+- Beat tracking on ASAP improves in every fold for all 3 metrics.
 - The downbeat differences are not significant: both systems track ASAP downbeats at the same level.
 
 ## 5. Tracks outside 30–240 BPM
@@ -159,8 +159,8 @@ The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an 
 | `beats`, `anchors` | annotated beats; tempo anchors (beats − 3) |
 | `anchors_below_30`, `anchors_above_240` | anchors outside the range on each side |
 | `median_anchor_bpm` | median anchor tempo of the track |
-| `lowest_anchor_bpm`, `lowest_window_start_s`, `lowest_window_end_s` | slowest anchor and its four-beat window (s) |
-| `highest_anchor_bpm`, `highest_window_start_s`, `highest_window_end_s` | fastest anchor and its four-beat window (s) |
+| `lowest_anchor_bpm`, `lowest_window_start_s`, `lowest_window_end_s` | slowest anchor and its 4-beat window (s) |
+| `highest_anchor_bpm`, `highest_window_start_s`, `highest_window_end_s` | fastest anchor and its 4-beat window (s) |
 | `shortest_ibi_s`, `shortest_ibi_bpm`, `shortest_ibi_beat_a_s`, `shortest_ibi_beat_b_s` | shortest inter-beat interval, 60/IBI, and its two beat times |
 | `longest_ibi_s`, `longest_ibi_bpm`, `longest_ibi_beat_a_s`, `longest_ibi_beat_b_s` | longest inter-beat interval, 60/IBI, and its two beat times |
 
@@ -172,7 +172,7 @@ The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an 
 - **Whole tracks outside the range.** In 16 tracks every anchor is out of range:
   - fast jazz annotated at 260–316 BPM;
   - `groove_midi` performances at 290 and 324 BPM;
-  - two `hainsworth` tracks at 265 BPM;
+  - 2 `hainsworth` tracks at 265 BPM;
   - slow movements annotated at 14–24 BPM.
 - **By side:** 167 tracks fall only below 30 BPM, 96 only above 240 BPM, 34 on both sides.
 
@@ -180,7 +180,7 @@ The BDT<sub>L+UW</sub> row of Table 2 in the submitted paper was affected by an 
 
 GTZAN is not filtered. The same rule finds 23 of the 993 tracks out of range; they are listed in [`gtzan/out_of_range_detail.tsv`](gtzan/out_of_range_detail.tsv), with the same columns. Tracks are named here as in GTZAN (`blues.00045`); the file uses the annotation file names (`gtzan_blues_00045`).
 
-- 22 tracks have anchors above 240 BPM. In six of them every anchor is above 240 BPM: `blues.00045`, `country.00034`, `metal.00027`, `metal.00054`, `pop.00043`, `reggae.00012`.
+- 22 tracks have anchors above 240 BPM. In 6 of them every anchor is above 240 BPM: `blues.00045`, `country.00034`, `metal.00027`, `metal.00054`, `pop.00043`, `reggae.00012`.
 - The fastest anchor is 393.9 BPM, in `jazz.00031` (23.91–24.36 s; shortest IBI 0.142 s at 24.05 s).
 - One track has anchors below 30 BPM: `classical.00080`, 20.3 BPM over 9.75–18.60 s (longest IBI 2.95 s).
 
@@ -189,8 +189,8 @@ GTZAN is not filtered. The same rule finds 23 of the 993 tracks out of range; th
 We listened to GTZAN tracks and list here only the problems that the data confirm as annotation errors.
 
 - **Duplicated recording.** `pop.00067` and `pop.00071` are the same recording: their spectrograms correlate at 1.000 without any shift, and their beat annotations are identical.
-- **Beats missing at the start or end.** The annotation leaves out beats while the music continues. BDT<sub>L+UW</sub> and *Beat This!* (three seeds each, six runs) place a beat where the annotated beat grid continues:
-  - `blues.00009`: no beat after 28.60 s. All six runs place a beat at 29.34 s, 13 ms from the continued grid.
-  - `country.00021`: no beat after 29.15 s. All six runs place a beat at 29.66–29.68 s, 16–36 ms from the continued grid.
-  - `country.00016`: no beat before 0.62 s, where the grid continues at 0.34 s and 0.05 s. All six runs place a beat at 0.06–0.10 s.
-  - `country.00035`: no beat before 0.47 s, where the grid continues at 0.16 s. Five of the six runs place a beat at 0.20–0.22 s, within 57 ms of the continued grid.
+- **Beats missing at the start or end.** The annotation leaves out beats while the music continues. BDT<sub>L+UW</sub> and *Beat This!* (3 seeds each, 6 runs) place a beat where the annotated beat grid continues:
+  - `blues.00009`: no beat after 28.60 s. All 6 runs place a beat at 29.34 s, 13 ms from the continued grid.
+  - `country.00021`: no beat after 29.15 s. All 6 runs place a beat at 29.66–29.68 s, 16–36 ms from the continued grid.
+  - `country.00016`: no beat before 0.62 s, where the grid continues at 0.34 s and 0.05 s. All 6 runs place a beat at 0.06–0.10 s.
+  - `country.00035`: no beat before 0.47 s, where the grid continues at 0.16 s. 5 of the 6 runs place a beat at 0.20–0.22 s, within 57 ms of the continued grid.
