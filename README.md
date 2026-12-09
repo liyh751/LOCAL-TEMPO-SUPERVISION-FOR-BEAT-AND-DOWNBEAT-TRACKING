@@ -189,8 +189,8 @@ GTZAN is not filtered. The same rule finds 23 of the 993 tracks out of range; th
 We listened to GTZAN tracks and list here only the problems that the data confirm as annotation errors.
 
 - **Duplicated recording.** `pop.00067` and `pop.00071` are the same recording: their spectrograms correlate at 1.000 without any shift, and their beat annotations are identical.
-- **Beats missing at the start or end.** The annotation leaves out beats while the music continues. BDT<sub>L+UW</sub> and *Beat This!* (3 seeds each, 6 runs) place a beat where the annotated beat grid continues:
-  - `blues.00009`: no beat after 28.60 s. All 6 runs place a beat at 29.34 s, 13 ms from the continued grid.
-  - `country.00021`: no beat after 29.15 s. All 6 runs place a beat at 29.66–29.68 s, 16–36 ms from the continued grid.
-  - `country.00016`: no beat before 0.62 s, where the grid continues at 0.34 s and 0.05 s. All 6 runs place a beat at 0.06–0.10 s.
-  - `country.00035`: no beat before 0.47 s, where the grid continues at 0.16 s. 5 of the 6 runs place a beat at 0.20–0.22 s, within 57 ms of the continued grid.
+- **Beats missing at the start or end.** In 4 tracks the annotation stops while the music goes on. Continuing the annotated grid with the track's median IBI lands each time on an onset in the recording, 9–43 ms away. [`gtzan/annotation_notes/`](gtzan/annotation_notes/) shows the waveform, spectrogram and onset strength of each track with its annotated beats and downbeats.
+  - `blues.00009`: no beat after 28.60 s; the clip ends at 30.01 s. The grid continues at 29.33 s.
+  - `country.00021`: no beat after 29.15 s; the clip ends at 30.01 s. The grid continues at 29.70 s.
+  - `country.00016`: no beat before 0.62 s. The grid continues at 0.34 s and 0.05 s.
+  - `country.00035`: no beat before 0.47 s. The grid continues at 0.16 s.
